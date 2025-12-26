@@ -1,0 +1,95 @@
+---
+interface Props {
+    title: string;
+    description?: string;
+}
+
+const { title, description = "Portfolio of Fahmi Zidan, a Product-Focused Developer specializing in digital architecture." } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{title}</title>
+    <meta name="description" content={description}>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="grain selection:bg-[#FF5F1F] selection:text-white">
+    <a href="#home" class="skip-link">Skip to main content</a>
+    <div class="bg-grid fixed inset-0 z-0" aria-hidden="true"></div>
+    
+    <!-- Progress Bar -->
+    <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-[#FF5F1F] z-[100] transition-all duration-150" style="width: 0%" aria-hidden="true"></div>
+
+    <slot />
+
+    <script>
+        // Use IntersectionObserver for performant reveal animations
+        const revealCallback = (entries: IntersectionObserverEntry[], observer: IntersectionObserver) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        };
+
+        const revealObserver = new IntersectionObserver(revealCallback, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // Optimized Progress Bar (Throttled Scroll)
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                    let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                    let scrolled = (winScroll / height) * 100;
+                    const progressBar = document.getElementById("progress-bar");
+                    if (progressBar) {
+                        progressBar.style.width = scrolled + "%";
+                    }
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        // Accessible Mobile Menu toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+                menuBtn.setAttribute('aria-expanded', String(!isExpanded));
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close menu on link click
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    menuBtn.setAttribute('aria-expanded', 'false');
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Close menu if focus moves outside
+            window.addEventListener('keyup', (e) => {
+                if (e.key === 'Tab' && !mobileMenu.contains(document.activeElement) && !menuBtn.contains(document.activeElement)) {
+                    menuBtn.setAttribute('aria-expanded', 'false');
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

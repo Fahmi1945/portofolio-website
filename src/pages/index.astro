@@ -1,0 +1,170 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ExperienceCard from '../components/ExperienceCard.astro';
+import CertificateCard from '../components/CertificateCard.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+const projects = [
+    {
+        category: 'Fintech',
+        title: 'VeloX Terminal',
+        problem: 'Legacy financial terminals lacked real-time sync, causing critical delays in decision making.',
+        solution: 'Engineered a Web-Socket driven engine handling 10k+ updates per second with zero UI lag.',
+        icon: '⚡',
+        delay: '0ms'
+    },
+    {
+        category: 'Infrastructure',
+        title: 'Lumina Cloud',
+        problem: 'Enterprise cloud management was fragmented across 5 dashboards, leading to wasted spend.',
+        solution: 'Developed a unified SaaS platform for centralized cost optimization and infrastructure management.',
+        icon: '🪐',
+        delay: '150ms'
+    }
+];
+
+const experience = [
+    { company: 'Quantum Systems', role: 'Lead Product Developer', year: '2023 - Pres', isCurrent: true },
+    { company: 'Pixel Studio', role: 'Senior Full Stack Engineer', year: '2021 - 2023', isCurrent: false }
+];
+
+const education = [
+    { company: 'Tech University', role: 'M.S. in Computer Science', year: '2020', isCurrent: true },
+    { company: 'Design Academy', role: 'B.A. in Visual Design', year: '2018', isCurrent: false }
+];
+
+const certificates = [
+    { title: 'Meta Front-End', subtitle: 'React Architecture Specialist', color: 'orange' as const, delay: '0ms' },
+    { title: 'AWS Practitioner', subtitle: 'Cloud Infrastructure Associate', color: 'blue' as const, delay: '100ms' },
+    { title: 'Google UX Design', subtitle: 'User Psychology Lead', color: 'green' as const, delay: '200ms' }
+];
+
+const skills = {
+    frontend: ['Next.js', 'TypeScript', 'Tailwind'],
+    backend: ['Node.js', 'PostgreSQL', 'Go']
+};
+---
+
+<Layout title="Fahmi Zidan | Product-Focused Developer">
+    <Header />
+    
+    <main>
+        <Hero />
+        
+        <!-- Projects Section -->
+        <section id="work" class="py-32 px-6 z-10 relative bg-black/50 backdrop-blur-sm">
+            <div class="max-w-7xl mx-auto">
+                <header class="flex items-baseline justify-between mb-24 reveal">
+                    <h2 class="text-4xl md:text-6xl font-black italic uppercase text-white">Work<span class="text-[#FF5F1F]">.</span></h2>
+                    <span class="text-xs font-bold text-gray-600 uppercase tracking-[0.5em] hidden sm:block">Portfolio 2025</span>
+                </header>
+
+                <div class="grid lg:grid-cols-2 gap-20">
+                    {projects.map(project => (
+                        <ProjectCard {...project} />
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- Professional Journey Section -->
+        <section id="journey" class="py-32 px-6 z-10 relative">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-sm font-bold uppercase tracking-[0.5em] text-[#FF5F1F] mb-16 reveal text-center">Professional Journey</h2>
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <!-- Experience -->
+                    <div class="reveal">
+                        <h3 class="text-2xl font-black font-heading uppercase tracking-widest text-white/90 mb-10 flex items-center">
+                            <span class="w-2 h-2 bg-[#FF5F1F] rounded-full mr-4" aria-hidden="true"></span> Experience
+                        </h3>
+                        <div class="space-y-6">
+                            {experience.map(exp => (
+                                <ExperienceCard {...exp} />
+                            ))}
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="reveal" style="transition-delay: 200ms">
+                        <h3 class="text-2xl font-black font-heading uppercase tracking-widest text-white/90 mb-10 flex items-center">
+                            <span class="w-2 h-2 bg-[#FF5F1F] rounded-full mr-4" aria-hidden="true"></span> Education
+                        </h3>
+                        <div class="space-y-6">
+                            {education.map(edu => (
+                                <ExperienceCard {...edu} />
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-32 px-6 z-10 relative">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-sm font-bold uppercase tracking-[0.5em] text-[#FF5F1F] mb-16 reveal">Technical Mastery</h2>
+                <div class="grid md:grid-cols-2 gap-20">
+                    <div class="reveal">
+                        <h3 class="text-4xl md:text-5xl font-black font-heading leading-tight mb-8 italic">
+                            The Stack Behind <br><span class="text-gray-400">The Vision.</span>
+                        </h3>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-12 reveal" style="transition-delay: 200ms">
+                        <div class="space-y-6">
+                            <h4 class="text-[10px] font-bold uppercase tracking-widest text-gray-400 border-b border-white/10 pb-4">Frontend</h4>
+                            <div class="flex flex-wrap gap-2">
+                                {skills.frontend.map(skill => (
+                                    <span class="skill-chip px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-xs font-bold text-white">{skill}</span>
+                                ))}
+                            </div>
+                        </div>
+                        <div class="space-y-6">
+                            <h4 class="text-[10px] font-bold uppercase tracking-widest text-gray-400 border-b border-white/10 pb-4">Backend</h4>
+                            <div class="flex flex-wrap gap-2">
+                                {skills.backend.map(skill => (
+                                    <span class="skill-chip px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-xs font-bold text-white">{skill}</span>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificates Section -->
+        <section id="certs" class="py-32 px-6 z-10 relative bg-[#0a0a0a]">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-sm font-bold uppercase tracking-[0.5em] text-[#FF5F1F] mb-16 reveal text-center">Certification Archive</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {certificates.map(cert => (
+                        <CertificateCard {...cert} />
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-40 px-6 bg-black text-white text-center z-10 relative border-t border-white/5">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-5xl md:text-8xl font-black font-heading mb-16 tracking-tighter reveal uppercase">Start a <br><span class="text-[#FF5F1F]">PROJECT.</span></h2>
+                
+                <a href="mailto:hello@fahmizidan.com" class="magnetic-btn inline-block bg-[#FF5F1F] text-white text-2xl md:text-3xl font-black font-heading px-12 py-6 rounded-full hover:bg-white hover:text-black transition-all duration-500 reveal" aria-label="Send an email to Fahmi Zidan">
+                    Get in Touch
+                </a>
+
+                <div class="mt-24 flex flex-wrap justify-center gap-12 text-center reveal">
+                    <div><p class="text-[10px] font-bold uppercase tracking-widest text-gray-600 mb-2">Social</p><a href="#" class="text-xs font-bold hover:text-[#FF5F1F] transition-colors">LinkedIn</a></div>
+                    <div><p class="text-[10px] font-bold uppercase tracking-widest text-gray-600 mb-2">Code</p><a href="#" class="text-xs font-bold hover:text-[#FF5F1F] transition-colors">GitHub</a></div>
+                    <div><p class="text-[10px] font-bold uppercase tracking-widest text-gray-600 mb-2">Availability</p><p class="text-xs font-bold">Open for Q1 2026</p></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <Footer />
+</Layout>

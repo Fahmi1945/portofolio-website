@@ -1,0 +1,42 @@
+---
+interface Props {
+    category: string;
+    title: string;
+    problem: string;
+    solution: string;
+    icon: string;
+    delay?: string;
+}
+
+const { category, title, problem, solution, icon, delay = '0ms' } = Astro.props;
+---
+
+<article class="reveal group" style={`transition-delay: ${delay}`}>
+    <div class="relative overflow-hidden rounded-[2.5rem] bg-zinc-900 border border-white/5 mb-8 aspect-[16/10] shadow-2xl">
+        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/80 transition-all duration-500 z-10"></div>
+        <div class="absolute inset-0 p-8 flex flex-col justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20">
+            <div class="space-y-4">
+                <div>
+                    <h4 class="text-[10px] font-bold uppercase tracking-widest text-[#FF5F1F] mb-1">The Problem</h4>
+                    <p class="text-sm text-gray-300 leading-relaxed font-light">{problem}</p>
+                </div>
+                <div>
+                    <h4 class="text-[10px] font-bold uppercase tracking-widest text-white mb-1">The Solution</h4>
+                    <p class="text-sm text-gray-300 leading-relaxed font-light">{solution}</p>
+                </div>
+            </div>
+        </div>
+        <div class="w-full h-full flex items-center justify-center">
+            <span class="text-8xl opacity-5 group-hover:opacity-20 transition-all duration-700 group-hover:scale-110" aria-hidden="true">{icon}</span>
+        </div>
+        <div class="absolute bottom-10 left-10 right-10 flex justify-between items-end z-30">
+            <div>
+                <p class="text-[10px] font-bold text-[#FF5F1F] uppercase tracking-widest mb-1">{category}</p>
+                <h3 class="text-2xl font-bold font-heading text-white">{title}</h3>
+            </div>
+            <a href="#" class="bg-white text-black p-4 rounded-full translate-y-20 group-hover:translate-y-0 transition-transform duration-500 shadow-xl" aria-label={`Open case study for ${title}`}>
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+        </div>
+    </div>
+</article>

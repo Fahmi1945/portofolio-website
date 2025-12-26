@@ -1,0 +1,25 @@
+---
+interface Props {
+    title: string;
+    subtitle: string;
+    color: 'orange' | 'blue' | 'green';
+    delay?: string;
+}
+
+const { title, subtitle, color, delay = '0ms' } = Astro.props;
+
+const colorClasses = {
+    orange: 'text-[#FF5F1F]',
+    blue: 'text-blue-500',
+    green: 'text-green-500'
+};
+---
+
+<article class="bento-card p-8 rounded-[2rem] reveal" style={`transition-delay: ${delay}`}>
+    <div class="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center mb-6">
+        <svg class={`w-5 h-5 ${colorClasses[color]}`} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg>
+    </div>
+    <h4 class="text-xl font-bold font-heading mb-2 text-white">{title}</h4>
+    <p class="text-sm text-gray-500 font-light mb-8 italic">{subtitle}</p>
+    <a href="#" class={`text-[10px] font-bold ${colorClasses[color]} tracking-widest uppercase hover:underline`} aria-label={`Verify ${title} certificate`}>Verify License</a>
+</article>

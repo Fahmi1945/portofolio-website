@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --brand-orange: #FF5F1F;
+    --dark: #080808;
+    --glass: rgba(255, 255, 255, 0.03);
+}
+
+body {
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: var(--dark);
+    color: #f0f0f0;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .font-heading {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Accessibility: Skip Link */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--brand-orange);
+    color: white;
+    padding: 8px;
+    z-index: 100;
+    transition: top 0.3s;
+}
+.skip-link:focus {
+    top: 0;
+}
+
+/* Accessibility: Focus States */
+:focus-visible {
+    outline: 2px solid var(--brand-orange);
+    outline-offset: 4px;
+}
+
+/* Grain Texture Overlay */
+.grain::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: url('https://grainy-gradients.vercel.app/noise.svg');
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* Blueprint Grid Background */
+.bg-grid {
+    background-size: 40px 40px;
+    background-image: 
+        linear-gradient(to right, rgba(255, 95, 31, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 95, 31, 0.03) 1px, transparent 1px);
+}
+
+/* Reveal Animation Styles */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Motion Safety */
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+    .cv-glow, .animate-pulse {
+        animation: none !important;
+    }
+}
+
+/* CV Button Glow */
+.cv-glow {
+    box-shadow: 0 0 20px rgba(255, 95, 31, 0.3);
+    animation: pulse-glow 3s infinite;
+}
+@keyframes pulse-glow {
+    0% { box-shadow: 0 0 15px rgba(255, 95, 31, 0.3); }
+    50% { box-shadow: 0 0 30px rgba(255, 95, 31, 0.6); }
+    100% { box-shadow: 0 0 15px rgba(255, 95, 31, 0.3); }
+}
+
+.skill-chip {
+    transition: all 0.3s ease;
+    cursor: default;
+}
+.skill-chip:hover {
+    background-color: var(--brand-orange);
+    color: white;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 20px -10px var(--brand-orange);
+}
+
+.bento-card {
+    background: var(--glass);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.bento-card:hover {
+    border-color: var(--brand-orange);
+    background: rgba(255, 95, 31, 0.05);
+    transform: scale(1.01);
+}
+
+.magnetic-btn {
+    transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.magnetic-btn:hover {
+    transform: scale(1.05);
+}
+
+.photo-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 2.5rem;
+    background: #111;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.photo-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, var(--brand-orange), transparent);
+    opacity: 0.1;
+}
+
+::-webkit-scrollbar { display: none; }

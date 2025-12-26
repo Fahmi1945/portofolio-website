@@ -1,0 +1,39 @@
+---
+const navLinks = [
+    { href: '#home', label: 'Home' },
+    { href: '#work', label: 'Projects' },
+    { href: '#journey', label: 'Journey' },
+    { href: '#skills', label: 'Skills' },
+    { href: '#certs', label: 'Certificates' },
+];
+---
+
+<header class="fixed top-0 left-0 w-full z-50 pt-6 px-6">
+    <nav class="max-w-6xl mx-auto bg-black/60 backdrop-blur-xl border border-white/10 rounded-full px-8 py-4 flex items-center justify-between shadow-2xl" role="navigation" aria-label="Main Navigation">
+        <div class="text-lg font-black tracking-tighter uppercase italic">
+            FZ<span class="text-[#FF5F1F]">.</span>
+        </div>
+        
+        <ul class="hidden md:flex items-center space-x-8 text-[11px] font-bold uppercase tracking-[0.2em] text-gray-400">
+            {navLinks.map(link => (
+                <li><a href={link.href} class="hover:text-white transition-colors">{link.label}</a></li>
+            ))}
+            <li><a href="#contact" class="text-white bg-[#FF5F1F] px-5 py-2 rounded-full hover:brightness-110 transition-all">Contact</a></li>
+        </ul>
+        
+        <button id="menu-btn" class="md:hidden text-white p-2" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+            </svg>
+        </button>
+    </nav>
+    
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="hidden md:hidden mt-4 bg-black border border-white/10 p-8 rounded-3xl" role="menu">
+        <ul class="flex flex-col space-y-4 text-center font-bold uppercase tracking-widest text-sm">
+            {navLinks.map(link => (
+                <li><a href={link.href} class="mobile-link" role="menuitem">{link.label}</a></li>
+            ))}
+        </ul>
+    </div>
+</header>
